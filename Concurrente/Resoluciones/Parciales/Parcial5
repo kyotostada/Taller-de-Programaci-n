@@ -1,0 +1,180 @@
+programa parcial5
+procesos
+  proceso juntarFlores(ES flores:numero)
+  comenzar
+    mientras(HayFlorEnLaEsquina)
+      tomarFlor
+      flores := flores + 1
+  fin
+  proceso depositarFlores(E flores:numero)
+  variables
+    av,ca:numero
+  comenzar
+    av := PosAv
+    ca := PosCa
+    repetir flores
+      BloquearEsquina(1,5)
+      Pos(1,5)
+      depositarFlor
+      Pos(av,ca)
+      LiberarEsquina(1,5)    
+  fin
+  proceso escalon1(ES flores:numero)
+  variables
+    alto,ancho:numero
+  comenzar
+    Random(alto,2,5)
+    Random(ancho,2,5)
+    juntarFlores(flores)
+    repetir alto
+      mover
+      juntarFlores(flores)
+    derecha
+    repetir ancho
+      mover
+      juntarFlores(flores)
+    repetir 3
+      derecha
+  fin
+  proceso escalon2(ES flores:numero)
+  variables
+    alto,ancho:numero
+  comenzar
+    Random(alto,3,6)
+    Random(ancho,3,6)
+    juntarFlores(flores)
+    repetir alto
+      mover
+      juntarFlores(flores)
+    derecha
+    repetir ancho
+      mover
+      juntarFlores(flores)
+    repetir 3
+      derecha
+  fin
+  proceso hacerEscalera1(ES flores:numero)
+  variables
+    av,ca:numero
+    ok: boolean
+  comenzar
+    flores :=  0
+    escalon1(flores)
+    av := PosAv
+    ca := PosCa
+    depositarFlores(flores)
+    EnviarMensaje(flores,jefe) 
+    RecibirMensaje(ok,jefe) {termino de juntar, le paso a r2 el sig escalon}
+    Pos(2,1) {evitamos choque}
+    EnviarMensaje(av,r2)  {2do escalon r2}
+    EnviarMensaje(ca,r2)
+    RecibirMensaje(av,r2) {recibo mi 3er escalon}
+    RecibirMensaje(ca,r2)
+    flores :=  0
+    Pos(av,ca)
+    escalon1(flores)
+    av := PosAv
+    ca := PosCa
+    depositarFlores(flores)
+    EnviarMensaje(flores,jefe) {termine de depositar mis escalones. anda a recoelctar}
+    RecibirMensaje(ok,jefe)
+    Pos(2,1)
+    EnviarMensaje(av,r2)  {4to escalon r2}
+    EnviarMensaje(ca,r2)
+  fin
+  proceso hacerEscalera2(ES flores:numero)
+  variables
+    av,ca:numero
+    ok: boolean
+  comenzar
+    RecibirMensaje(av,r1) {recibo mi 2do escalon}
+    RecibirMensaje(ca,r1)
+    Pos(av,ca)
+    flores :=  0
+    escalon2(flores)
+    av := PosAv
+    ca := PosCa
+    depositarFlores(flores)
+    EnviarMensaje(flores,jefe)   {le mando mis flores, y ya puede recolectar}
+    RecibirMensaje(ok,jefe) {termino d juntar, le paso a r1 su escalon}
+    Pos(3,1)
+    EnviarMensaje(av,r1)  {3er escalon}
+    EnviarMensaje(ca,r1)
+    RecibirMensaje(av,r1)
+    RecibirMensaje(ca,r1)
+    Pos(av,ca)
+    flores := 0
+    escalon2(flores)
+    depositarFlores(flores)    
+    EnviarMensaje(flores,jefe)    
+  fin
+  proceso recoleccionJefe(E flores:numero) {flores es la cant q recibo d los robots}
+  comenzar
+    BloquearEsquina(1,5)
+    Pos(1,5)
+    repetir flores
+      tomarFlor
+    Pos(4,1)
+    LiberarEsquina(1,5)
+  fin
+areas
+  Escalones: AreaPC(3,3,25,25) 
+  Deposito: AreaC(1,5,1,5)
+  a1: AreaP(2,1,2,1)
+  a2: AreaP(3,1,3,1)
+  aj: AreaP(4,1,4,1)
+robots
+  robot Recolector1
+  variables
+    flores:numero
+  comenzar
+    Pos(3,3)
+    hacerEscalera1(flores)
+  fin
+  robot Recolector2
+  variables
+    flores:numero
+  comenzar
+    hacerEscalera2(flores)
+  fin
+  robot coordinador
+  variables
+    total1,total2:numero
+    flores: numero
+  comenzar
+    total1 := 0
+    total2 := 0
+    repetir 2
+      RecibirMensaje(flores,r1)
+      total1 := total1 + flores
+      recoleccionJefe(flores)
+      EnviarMensaje(V,r1)
+      RecibirMensaje(flores,r2)
+      recoleccionJefe(flores)
+      EnviarMensaje(V,r2)
+      total2 := total2 + flores
+    si(total1 > total2)
+      Informar(1)
+    sino
+      si(total2 > total1)
+        Informar(2)
+      sino
+        Informar(0) {empate}
+  fin
+variables
+  r1: Recolector1 {robot 1, 21 esquinas} {1,21}
+  r2: Recolector2 {robot 2, 21} {1,42} 
+  jefe: coordinador
+comenzar
+  AsignarArea(r1,Escalones)
+  AsignarArea(r1,a1)
+  AsignarArea(r2,Escalones)
+  AsignarArea(r2,a2)
+  AsignarArea(r1,Deposito)
+  AsignarArea(r2,Deposito)
+  AsignarArea(jefe, aj)
+  AsignarArea(jefe, Deposito)
+  Iniciar(r1,2,1)
+  Iniciar(r2,3,1)
+  Iniciar(jefe, 4,1)
+fin

@@ -1,0 +1,21 @@
+Existe un robot proveedor que proporciona flores a tres robots sembradores (S1, S2, y S3).
+
+Cada sembrador se encarga de sembrar flores en 3 avenidas consecutivas de la siguiente manera.
+
+S1 siempre siembra en las avenidas 1, 2 y 3
+
+S2 en las avenidas 5, 6, y 7
+
+S3 en las avenidas 9, 10, 11
+
+Para sembrar flores en una avenida, el sembrador calcula una cantidad aleatoria entre 1 y 30 y le solicita al proveedor que le deposite en la esquina fuente dicha cantidad de flores.
+
+El proveedor debe depositar de a una las flores solicitadas. Cuando el proveedor termina de depositar, le avisa al sembrador.
+
+El sembrador junta, de a una, dicha cantidad de flores y luego avanza por la avenida actual tantos pasos como flores solicitó, colocando una por esquina. Luego repite el proceso para las siguientes avenidas
+
+El programa finaliza cuando todos los robots procesaron sus 3 avenidas. Asuma que el robot proveedor tiene flores suficientes en su bolsa.
+
+El robot proveedor se iniciar en la esquina (13, 1) y la esquina fuente está en (13, 2)
+
+Los robots sembradores inician en las esquinas (1,1), (5, 1) y (9, 1)

@@ -1,0 +1,134 @@
+programa Parcial8
+procesos
+  proceso juntarFlores (ES f: numero)
+  comenzar
+    mientras(HayFlorEnLaEsquina)
+      tomarFlor
+      f:= f + 1
+  fin   
+  proceso depositarFlores (E f: numero)
+  variables
+    av, ca: numero
+  comenzar
+    av:= PosAv
+    ca:= PosCa
+    repetir f
+      BloquearEsquina(5,5)
+      Pos(5,5)
+      depositarFlor
+      Pos(av, ca)
+      LiberarEsquina(5,5)
+  fin
+  
+  proceso recibirDatos
+  variables
+    id: numero
+    flores: numero
+    max: numero
+    ganador: numero
+  comenzar
+    max:= -1
+    repetir 3
+      RecibirMensaje(id, *)
+      si (id = 1)
+        RecibirMensaje(flores, r1)
+      sino
+        si (id = 2)
+          RecibirMensaje(flores, r2)
+        sino
+          RecibirMensaje(flores, r3)
+      calcularGanador (id, max, flores, ganador)
+    Informar(ganador) 
+  fin
+  
+  proceso calcularGanador (E id: numero; ES max: numero; E f: numero; ES ganador: numero)
+  comenzar
+    si (f > max)
+      max:= f
+      ganador:= id
+  fin
+  
+  proceso EnviarIDs
+  comenzar
+    EnviarMensaje(1, r1)
+    EnviarMensaje(2, r2)
+    EnviarMensaje(3, r3)
+  fin
+  proceso EnviarIntentos
+  variables
+    cant: numero
+  comenzar
+    Random(cant, 3, 6)
+    EnviarMensaje(cant, r1)
+    Random(cant, 3, 6)
+    EnviarMensaje(cant, r2)
+    Random(cant, 3, 6)
+    EnviarMensaje(cant, r3)
+  fin
+    
+  proceso limpiarEsquina (ES f: numero; E aini: numero; E cini: numero)
+  variables
+    av, ca: numero
+  comenzar
+    Random(av, 10, 30)
+    Random(ca, 10, 30)
+    BloquearEsquina (av, ca)
+    Pos(av, ca)
+    juntarFlores(f)
+    depositarFlores(f)
+    Pos(aini, cini)
+    LiberarEsquina(av, ca)
+  fin
+areas
+  cuadrante: AreaPC (10,10,30,30)
+  esquina: AreaC (5,5,5,5)
+  a1: AreaP (1,1,1,1)
+  a2: AreaP (2,1,2,1)
+  a3: AreaP (3,1,3,1)
+  aj: AreaP (9,9,9,9)
+robots
+  robot florero
+  variables
+    id: numero
+    intentos: numero
+    av, ca: numero
+    flores: numero
+  comenzar
+    RecibirMensaje(id, jefe)
+    RecibirMensaje(intentos, jefe)
+    av:= PosAv
+    ca:= PosCa
+    repetir intentos
+      limpiarEsquina(flores, av, ca)
+    EnviarMensaje(id, jefe)
+    EnviarMensaje(flores, jefe)
+  fin
+  robot coordinador
+  variables
+    terminaron: numero
+  comenzar
+    terminaron:= 0
+    EnviarIDs
+    EnviarIntentos
+    recibirDatos
+  fin
+variables
+  r1, r2, r3: florero
+  jefe: coordinador
+comenzar
+  AsignarArea(r1, a1)
+  AsignarArea(r1, esquina)
+  AsignarArea(r1, cuadrante)
+  AsignarArea(r2, a2)
+  AsignarArea(r2, esquina)
+  AsignarArea(r2, cuadrante)
+  AsignarArea(r3, a3)
+  AsignarArea(r3, esquina)
+  AsignarArea(r3, cuadrante)
+  AsignarArea(jefe, aj)
+  AsignarArea(jefe, esquina)
+  Iniciar(r1, 1, 1)
+  Iniciar(r2, 2, 1)
+  Iniciar(r3, 3, 1)
+  Iniciar(jefe, 9, 9)
+fin

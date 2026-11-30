@@ -1,0 +1,7 @@
+Un robot Jefe debe coordinar a tres robots trabajadores (R1, R2 y R3) para juntar todas las flores de las avenidas 10 a 19, desde la calle 1 hasta la calle 15.
+
+El Jefe asigna las avenidas de a una, en orden, a medida que los trabajadores estén disponibles. Cada vez que un trabajador esté disponible solicita al Jefe una nueva avenida para limpiar. Al terminar de recorrer una avenida, los trabajadores deben depositar las flores juntadas en la esquina (30,30).
+
+Cuando ya no quedan avenidas pendientes, el Jefe debe informar la cantidad total de flores recolectadas.
+
+Los robots trabajadores inician en las esquinas (2,1), (3,1) y (4,1). El robot Jefe inicia en la esquina [1,1]

@@ -1,0 +1,128 @@
+programa Parcial2
+procesos
+  proceso juntarFlores (ES f: numero)
+  comenzar
+    mientras(HayFlorEnLaEsquina)
+      tomarFlor
+      f:= f + 1
+  fin
+  
+  proceso depositarFlores (E f: numero)
+  comenzar
+    repetir f
+      depositarFlor
+  fin
+  
+  proceso RecibirFlores (ES tF: numero; E id: numero)
+  variables
+    flores: numero
+  comenzar
+    flores:= 0
+    si (id = 1)
+      RecibirMensaje(flores, r1)
+      tF:= tF + flores
+    sino
+      si (id = 2)
+        RecibirMensaje(flores, r2)
+        tF:= tF + flores
+      sino
+        RecibirMensaje(flores, r3)
+        tF:= tF + flores
+  fin
+  proceso enviarAvenida (E av: numero; E id: numero)
+  comenzar
+    si (id = 1)
+      EnviarMensaje(av, r1)
+    sino
+      si (id = 2)
+        EnviarMensaje(av, r2)
+      sino
+        EnviarMensaje(av, r3)
+  fin
+  proceso EnviarIDs
+  comenzar
+    EnviarMensaje(1, r1)
+    EnviarMensaje(2, r2)
+    EnviarMensaje(3, r3)
+  fin
+  
+areas
+  a1: AreaP (2, 1, 2, 1)
+  a2: AreaP (3, 1, 3, 1)
+  a3: AreaP (4, 1, 4, 1)
+  areaRecoleccion: AreaPC (10,1,19,15)
+  esquina: AreaPC (30, 30, 30, 30)
+  aj: AreaP (1,1, 1, 1)
+robots
+  robot recolector
+  variables
+    id: numero
+    flores: numero
+    av, ca: numero
+    avenida: numero
+  comenzar
+    flores:= 0
+    RecibirMensaje(id, jefe)
+    EnviarMensaje(id, jefe)
+    EnviarMensaje(0, jefe)
+    RecibirMensaje(avenida, jefe)
+    mientras (avenida <> 0)
+      Pos(avenida, 1)
+      repetir 14
+        juntarFlores(flores)
+        mover
+      juntarFlores(flores)
+      EnviarMensaje(id, jefe)
+      EnviarMensaje(flores, jefe)
+      RecibirMensaje(avenida, jefe)
+    av:= PosAv
+    ca:= PosCa
+    BloquearEsquina(30, 30)
+    Pos(30, 30)
+    depositarFlores(flores)
+    Pos(av, ca)
+    LiberarEsquina(30, 30)
+  fin
+  robot coordinador
+  variables
+    id: numero
+    totalF: numero
+    flores: numero
+    avenida: numero
+  comenzar
+    EnviarIDs
+    avenida:= 10
+    totalF:= 0
+    repetir 13
+      RecibirMensaje(id, *)
+      RecibirFlores(totalF, id)
+      si (avenida <= 19)
+        enviarAvenida(avenida, id) 
+      sino
+        enviarAvenida(0, id)
+      avenida:= avenida + 1
+    Informar('La cantidad total de flores es', totalF)
+  fin
+variables
+  r1, r2, r3: recolector
+  jefe: coordinador
+comenzar
+  AsignarArea(r1, a1)
+  AsignarArea(r1, esquina)
+  AsignarArea(r1, areaRecoleccion)
+  
+  AsignarArea(r2, a2)
+  AsignarArea(r2, esquina)
+  AsignarArea(r2, areaRecoleccion)
+  
+  AsignarArea(r3, a3)
+  AsignarArea(r3, esquina)
+  AsignarArea(r3, areaRecoleccion)
+  
+  AsignarArea(jefe, aj)
+  
+  Iniciar(r1, 2,1)
+  Iniciar(r2, 3, 1)
+  Iniciar(r3, 4, 1)
+  Iniciar(jefe, 1, 1)
+fin

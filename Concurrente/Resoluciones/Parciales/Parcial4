@@ -1,0 +1,151 @@
+programa Parcial4
+procesos
+  proceso juntarFlores (ES f: numero)
+  comenzar
+    mientras(HayFlorEnLaEsquina)
+      tomarFlor
+      f:= f + 1
+  fin
+  
+  proceso EnviarIDs
+  comenzar
+    EnviarMensaje(1, r1)
+    EnviarMensaje(2, r2)
+    EnviarMensaje(3, r3)
+  fin
+  
+  proceso EnviarLado 
+  variables
+    lado: numero
+  comenzar
+    Random(lado, 1, 6)
+    EnviarMensaje(lado, r1)
+    Random(lado, 1, 6)  
+    EnviarMensaje(lado, r2)
+    Random(lado, 1, 6)
+    EnviarMensaje(lado, r3)
+  fin
+  
+  proceso juntarFloresDeAUna(E flores: numero)
+  comenzar
+    repetir flores
+      BloquearEsquina(50, 50)
+      Pos(50,50)
+      tomarFlor
+      Pos(100,100)
+      LiberarEsquina(50,50)
+  fin
+   
+  proceso depositarFlores (E f: numero)
+  variables
+    Av, Ca: numero
+  comenzar
+    Av:= PosAv
+    Ca:= PosCa
+    repetir f
+      BloquearEsquina(50,50)
+      Pos(50,50)
+      depositarFlor
+      Pos(Av,Ca)
+      LiberarEsquina(50,50)
+  fin
+  
+  proceso juntarFloresJefe (E id: numero; ES f1: numero; ES f2: numero; ES f3: numero)
+  variables
+    flores: numero
+  comenzar
+    si (id = 1)
+      RecibirMensaje(flores, r1)
+      juntarFloresDeAUna(flores)
+      f1:= f1 + flores
+    sino
+      si (id = 2)
+        RecibirMensaje(flores, r2)
+        juntarFloresDeAUna(flores)
+        f2:= f2 + flores
+      sino
+        RecibirMensaje(flores, r3)
+        juntarFloresDeAUna(flores)
+        f3:= f3 + flores
+  fin
+  proceso hacerCuadrado (E lado: numero; ES f: numero)
+  variables
+    AvSig, CaSig: numero
+  comenzar
+    repetir lado
+      juntarFlores(f)
+      mover
+    juntarFlores(f)
+    derecha
+    AvSig:= PosAv
+    CaSig:= PosCa
+    repetir 3
+      repetir lado
+        juntarFlores(f)
+        mover
+      juntarFlores(f)
+      derecha
+    Pos(AvSig, CaSig)
+    mover
+  fin
+areas
+  areaCuadrados: AreaPC (1,1,26, 25)
+  esquina: AreaC (50,50, 50, 50)
+  aj: AreaP (100,100,100,100)
+robots
+  robot recolector
+  variables
+    id: numero
+    lado: numero
+    flores: numero
+  comenzar
+    RecibirMensaje(id, jefe)
+    repetir 3
+      RecibirMensaje(lado, jefe)
+      flores:= 0
+      hacerCuadrado(lado, flores)
+      depositarFlores(flores)
+      EnviarMensaje(id, jefe)
+      EnviarMensaje(flores, jefe)
+  fin
+  robot coordinador
+  variables
+    lado: numero
+    termino: numero
+    flores1, flores2, flores3: numero
+    id: numero
+  comenzar
+    EnviarIDs
+    flores1:= 0
+    flores2:= 0
+    flores3:= 0
+    repetir 3
+      EnviarLado    
+      repetir 3
+        RecibirMensaje(id, *)
+        juntarFloresJefe(id, flores1, flores2, flores3)
+    si ((flores1 > flores2) & (flores1 > flores3))
+      Informar(1)
+    sino
+      si (flores2 > flores3)
+        Informar(2)
+      sino
+        Informar(3) 
+  fin
+variables
+  r1, r2, r3: recolector
+  jefe: coordinador
+comenzar
+  AsignarArea(r1, areaCuadrados)
+  AsignarArea(r2, areaCuadrados)
+  AsignarArea(r3, areaCuadrados)
+  AsignarArea(r1, esquina)
+  AsignarArea(r2, esquina)
+  AsignarArea(r3, esquina)
+  AsignarArea(jefe, esquina)
+  AsignarArea(jefe, aj)
+  Iniciar(r1, 1,1)
+  Iniciar(r2, 10, 1)
+  Iniciar(r3, 20, 1)
+  Iniciar(jefe, 100,100)
+fin

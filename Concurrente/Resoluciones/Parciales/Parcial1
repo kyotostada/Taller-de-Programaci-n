@@ -1,0 +1,161 @@
+programa Parcial1
+procesos
+  proceso juntarPapeles (ES p: numero)
+  comenzar
+    mientras(HayPapelEnLaEsquina)
+      tomarPapel
+      p:= p + 1
+  fin
+  
+  proceso EnviarIDs
+  comenzar
+    EnviarMensaje(1, r1)
+    EnviarMensaje(2, r2)
+    EnviarMensaje(3, r3)
+  fin
+  
+  proceso juntarPapelesPerdedor
+  comenzar
+    Pos(3, 20)
+    mientras(HayPapelEnLaEsquina)
+      tomarPapel
+  fin
+  
+  proceso depositarDeAUna (E p: numero; E av: numero; E ca: numero)
+  comenzar
+    repetir p
+      BloquearEsquina(3, 20)
+      Pos(3, 20)
+      depositarPapel
+      Pos(av, ca)
+      LiberarEsquina(3, 20)
+  fin
+  
+  proceso calcularMinimo (ES perdedor: numero; ES min: numero; E papeles: numero; E id: numero)
+  comenzar
+    si (papeles < min)
+      min:= papeles
+      r:= id
+  fin    
+areas
+  a1: AreaP (1, 2, 21, 2)
+  a2: AreaP (22,2, 42, 2)
+  a3: AreaP (43, 2, 63, 2)
+  aj: AreaP (2,1,2,1)
+  esquina: AreaPC (3, 20, 3, 20)
+robots
+  robot rec1
+  variables
+    papeles: numero
+    id: numero
+    perdi: numero
+    av, ca: numero
+  comenzar
+    papeles:= 0
+    RecibirMensaje(id, jefe)
+    derecha
+    repetir 20
+      juntarPapeles(papeles)
+      mover
+    EnviarMensaje(V, r2)
+    av:= PosAv
+    ca:= PosCa
+    depositarDeAUna(papeles, av, ca)
+    EnviarMensaje(id, jefe)
+    EnviarMensaje(papeles, jefe)
+    RecibirMensaje(id, jefe)
+    si (perdi = id)
+      juntarPapelesPerdedor    
+  fin
+  robot rec2
+  variables
+    papeles: numero
+    id: numero
+    perdi: numero
+    av, ca: numero
+    turno: boolean
+  comenzar
+    papeles:= 0
+    RecibirMensaje(id, jefe)
+    RecibirMensaje(turno, r1)
+    derecha
+    repetir 20
+      juntarPapeles(papeles)
+      mover
+    EnviarMensaje(V, r3)
+    av:= PosAv
+    ca:= PosCa
+    depositarDeAUna(papeles, av, ca)
+    EnviarMensaje(id, jefe)
+    EnviarMensaje(papeles, jefe)
+    RecibirMensaje(perdi, jefe)
+    si (perdi = id)
+      juntarPapelesPerdedor
+  fin      
+
+  robot rec3
+  variables
+    papeles: numero
+    id: numero
+    perdi: numero
+    av, ca: numero
+    turno: boolean
+  comenzar
+    papeles:= 0
+    RecibirMensaje(id, jefe)
+    RecibirMensaje(turno, r2)
+    derecha
+    repetir 20
+      juntarPapeles(papeles)
+      mover
+    av:= PosAv
+    ca:= PosCa
+    si(papeles > 0)
+      depositarDeAUna(papeles, av, ca)
+    EnviarMensaje(id, jefe)
+    EnviarMensaje(papeles, jefe)
+    RecibirMensaje(perdi, jefe)
+    si (perdi = id)
+      juntarPapelesPerdedor
+  fin    
+  robot coordinador
+  variables
+    perdedor: numero
+    id: numero
+    min: numero
+    p: numero
+  comenzar
+    min:= 9999
+    EnviarIDs
+    repetir 3
+      RecibirMensaje(id, *)
+      si (id = 1)
+        RecibirMensaje(p, r1)
+      sino
+        si(id = 2)
+          RecibirMensaje(p, r2)
+        sino
+          RecibirMensaje(p, r3)
+      calcularMinimo(perdedor, p, min, id)
+    EnviarMensaje(perdedor, r1)
+    EnviarMensaje(perdedor, r2)
+    EnviarMensaje(perdedor, r3)
+  fin
+variables
+  r1: rec1
+  r2: rec2 
+  r3: rec3
+  jefe: coordinador
+comenzar
+  AsignarArea(r1, a1)
+  AsignarArea(r1, esquina)
+  AsignarArea(r2, a2)
+  AsignarArea(r2, esquina)
+  AsignarArea(r3, a3)
+  AsignarArea(r3, esquina)
+  AsignarArea(jefe, aj)
+  Iniciar(r1, 1,2)
+  Iniciar(r2, 22, 2)
+  Iniciar(r3, 43, 2)
+  Iniciar(jefe, 2, 1)
+fin

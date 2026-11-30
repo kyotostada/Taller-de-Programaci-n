@@ -1,0 +1,11 @@
+Tres robots floreros realizan N intentos cada uno para recolectar flores dentro del cuadrante comprendido entre las esquinas (10,10) y (30, 30).
+
+La cantidad de intentos de cada robot será determinada por un robot fiscalizador de manera aleatoria entre 3 y 6.
+
+En cada intento, los robots floreros vacían de flores una esquina al azar dentro del cuadrante, luego depositan dichas de a una flores en la esquina (5, 5) y a continuación regresan a su esquina original.
+
+Una vez que todos los robots floreros completaron sus intentos, el robot fiscalizador debe juntar todas las flores de la esquina (5,5) e informar qué robot logró juntar más flores entre todos sus intentos.
+
+Los robots florero inician en las esquinas (1,1), (2,1) y (3,1)
+
+El robot fiscalizador inicia en la esquina (9, 9)

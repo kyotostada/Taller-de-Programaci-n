@@ -1,0 +1,143 @@
+programa Parcial6
+procesos
+  proceso agarrarFlor
+  variables
+    av, ca: numero
+  comenzar
+    av:= PosAv
+    ca:= PosCa
+    BloquearEsquina(16,16)
+    Pos(16,16)
+    tomarFlor
+    Pos(av, ca)
+    LiberarEsquina(16, 16)
+  fin
+  proceso sembrarFlores(ES f: numero)
+  comenzar
+    mientras(~HayFlorEnLaEsquina)
+      agarrarFlor
+      depositarFlor
+      f:= f + 1
+  fin
+   
+  proceso sembrarAvenida (E av: numero; ES flores: numero)
+  comenzar
+    flores:= 0
+    repetir 10
+      sembrarFlores(flores)
+      mover
+    sembrarFlores(flores)
+  fin
+  
+  proceso recibirFlores(E id: numero; ES f: numero)
+  comenzar
+    si (id = 1)
+      RecibirMensaje(f, r1)
+    sino
+      si (id = 2)
+        RecibirMensaje(f, r2)
+      sino
+        RecibirMensaje(f, r3)
+  fin
+  proceso avisar (E ok: boolean; E id: numero)
+  comenzar
+    si (id = 1)
+      EnviarMensaje(ok, r1)
+    sino
+      si (id = 2)
+        EnviarMensaje(ok, r2)
+      sino
+        EnviarMensaje(ok, r3)
+  fin
+  
+  proceso enviarAvenida (E id: numero; E av: numero)
+  comenzar
+    si (id = 1)
+      EnviarMensaje(av, r1)
+    sino
+      si (id = 2)
+        EnviarMensaje(av, r2)
+      sino
+        EnviarMensaje(av, r3)
+  fin
+  
+  proceso EnviarIDs
+  comenzar
+    EnviarMensaje(1, r1)
+    EnviarMensaje(2, r2)
+    EnviarMensaje(3, r3)
+  fin
+  
+areas
+  aj: AreaP (1, 12, 1, 12)
+  a1: AreaP (2, 12,2,12)
+  a2: AreaP (3, 12, 3, 12)
+  a3: AreaP (4, 12, 4, 12)
+  esquina: AreaPC (16, 16, 16, 16)
+  as: AreaC (5,5,15,15)
+robots
+  robot sembrador
+  variables
+    id: numero
+    avenida: numero
+    flores: numero
+    termine: boolean
+  comenzar
+    flores:= 0
+    RecibirMensaje(id, jefe)
+    EnviarMensaje(id, jefe)
+    EnviarMensaje(flores, jefe)
+    RecibirMensaje(termine, jefe)
+    mientras(~termine)
+      RecibirMensaje(avenida, jefe)
+      Pos(avenida, 5)
+      sembrarAvenida(avenida, flores)
+      EnviarMensaje(id, jefe)
+      EnviarMensaje(flores, jefe)
+      RecibirMensaje(termine, jefe)
+  fin
+  robot coordinador
+  variables
+    avenida: numero
+    totalSembradas: numero
+    flores: numero
+    terminaron: numero
+    id: numero
+  comenzar
+    terminaron:= 0
+    flores:= 0
+    totalSembradas:= 0
+    EnviarIDs
+    avenida:= 5
+    mientras (terminaron <> 3)
+      RecibirMensaje(id, *)
+      recibirFlores(id, flores)
+      totalSembradas:= totalSembradas + flores
+      si (avenida <= 15)
+        avisar(F, id)
+        enviarAvenida(id, avenida)
+      sino
+        avisar(V, id)
+        terminaron:= terminaron + 1
+      avenida:= avenida + 1
+    Informar('Flores sembradas', totalSembradas)
+  fin
+variables
+  r1, r2, r3: sembrador
+  jefe: coordinador
+comenzar
+  AsignarArea(jefe, aj)
+  AsignarArea(r1, a1)
+  AsignarArea(r2, a2)
+  AsignarArea(r3, a3)
+  AsignarArea(r1, esquina)
+  AsignarArea(r2, esquina)
+  AsignarArea(r3, esquina)
+  AsignarArea(r1, as)
+  AsignarArea(r2, as)
+  AsignarArea(r3, as)
+  Iniciar(r1, 2, 12)
+  Iniciar(r2, 3, 12)
+  Iniciar(r3, 4, 12)
+  Iniciar(jefe, 1, 12)
+fin

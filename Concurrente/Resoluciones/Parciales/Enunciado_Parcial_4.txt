@@ -1,0 +1,12 @@
+Tres robots recolectores deben realizar 3 cuadrados cada uno, como se ejemplifica la figura.
+
+Inicialmente, un robot coordinador deberá informar a cada recolector el tamaño de los cuadrados a realizar (calculado aleatoriamente entre 1 y 6)
+
+Al completar cada cuadrado, los recolectores deberán depositar de a una en la esquina (50,50) las flores encontradas y luego avisar al coordinador para que recoja las flores recién depositadas.
+
+Una vez que todos los recolectores completaron sus tareas, el coordinador deberá informar cuál fue el que recolectó más flores.
+
+Los recolectores inician en las esquinas (1,1), (10, 1), (20, 1).
+
+El coordinador en la esquina (100,100)
+
