@@ -66,16 +66,19 @@ procesos
     EnviarMensaje(cant, r3)
   fin
     
-  proceso limpiarEsquina (ES f: numero; E aini: numero; E cini: numero)
+  proceso limpiarEsquina (ES tF: numero; E aini: numero; E cini: numero)
   variables
     av, ca: numero
+    f: numero
   comenzar
+    f:= 0
     Random(av, 10, 30)
     Random(ca, 10, 30)
     BloquearEsquina (av, ca)
     Pos(av, ca)
     juntarFlores(f)
     depositarFlores(f)
+    tF:= tF + f
     Pos(aini, cini)
     LiberarEsquina(av, ca)
   fin
@@ -92,16 +95,17 @@ robots
     id: numero
     intentos: numero
     av, ca: numero
-    flores: numero
+    totalF: numero
   comenzar
+    totalF:= 0
     RecibirMensaje(id, jefe)
     RecibirMensaje(intentos, jefe)
     av:= PosAv
     ca:= PosCa
     repetir intentos
-      limpiarEsquina(flores, av, ca)
+      limpiarEsquina(totalF, av, ca)
     EnviarMensaje(id, jefe)
-    EnviarMensaje(flores, jefe)
+    EnviarMensaje(totalF, jefe)
   fin
   robot coordinador
   variables
