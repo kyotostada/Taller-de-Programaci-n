@@ -75,7 +75,6 @@ procesos
     repetir lado
       juntarFlores(f)
       mover
-    juntarFlores(f)
     derecha
     AvSig:= PosAv
     CaSig:= PosCa
@@ -83,7 +82,6 @@ procesos
       repetir lado
         juntarFlores(f)
         mover
-      juntarFlores(f)
       derecha
     Pos(AvSig, CaSig)
     mover
@@ -100,8 +98,8 @@ robots
     flores: numero
   comenzar
     RecibirMensaje(id, jefe)
+    RecibirMensaje(lado, jefe)
     repetir 3
-      RecibirMensaje(lado, jefe)
       flores:= 0
       hacerCuadrado(lado, flores)
       depositarFlores(flores)
@@ -119,11 +117,10 @@ robots
     flores1:= 0
     flores2:= 0
     flores3:= 0
-    repetir 3
-      EnviarLado    
-      repetir 3
-        RecibirMensaje(id, *)
-        juntarFloresJefe(id, flores1, flores2, flores3)
+    EnviarLado    
+    repetir 9
+      RecibirMensaje(id, *)
+      juntarFloresJefe(id, flores1, flores2, flores3)
     si ((flores1 > flores2) & (flores1 > flores3))
       Informar(1)
     sino
