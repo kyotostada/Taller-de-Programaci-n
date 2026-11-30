@@ -126,3 +126,5 @@ comenzar
   Iniciar(r3, 4, 1)
   Iniciar(jefe, 1, 1)
 fin
+
+{Se puede hacer mandando todas las flores de una al finalizar}
