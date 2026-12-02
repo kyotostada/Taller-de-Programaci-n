@@ -191,3 +191,5 @@ begin
 	
 	writeln ('El vehiculo mas alquilado fue el de patente ', patMax , ' con ', max , ' dias alquilados');
 end.
+
+{LA ESTRUCTURA DEL INCISO B SERIA MEJOR COMO UN ARBOL}
