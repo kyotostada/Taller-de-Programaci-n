@@ -1,0 +1,13 @@
+Latam necesita procesar los pasajes vendidos en agosto de 2025. De cada pasaje se
+conoce el código de vuelo, día, dni del cliente, código ciudad destino y monto del pasaje.
+
+a) Implementar un módulo que lea pasajes, genere y retorne un árbol binario de búsqueda
+por código de ciudad destino y que almacene una lista con los pasajes (código de vuelo, dni del cliente y monto del pasaje) correspondientes. La
+lectura finaliza con dni 0. Se sugiere utilizar el módulo leerPasaje().
+
+b) Implementar un módulo que reciba la estructura generada en a), dos códigos y un valor
+entero. El módulo debe retornar la cantidad de vuelos que realizó el cliente con DNI igual al valor ingresado cuyo código de destino está entre los dos códigos
+ingresados (no incluirlos).
+
+c) Realizar un módulo que reciba la estructura generada en a). El módulo debe retornar el
+monto total acumulado en cada día del mes.
