@@ -164,13 +164,13 @@ end;
 
 procedure patenteMax (l: listaNueva; var pat, max: integer);
 begin
-	if (l <> nil) then
+	if (l <> nil) then begin
 		if (l^.elem.dias > max) then begin
 			pat:= l^.elem.patente;
 			max:= l^.elem.dias;
-		end
-		else
-			patenteMax(l^.sig, pat, max);
+		end;
+		patenteMax(l^.sig, pat, max);
+	end;
 end;
 
 var
